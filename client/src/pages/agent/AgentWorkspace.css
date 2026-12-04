@@ -1,0 +1,386 @@
+.agent-module-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.agent-module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.agent-module-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.agent-module-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Alerts & Banners */
+.agent-banner {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.agent-banner span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.agent-banner.is-success {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.agent-banner.is-warning {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.agent-banner.is-danger {
+  background-color: var(--badge-red-bg);
+  color: var(--badge-red-text);
+}
+
+/* KPI Grid & Cards (For AgentDashboard) */
+.agent-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.agent-kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.agent-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.agent-kpi-icon.is-blue {
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+.agent-kpi-icon.is-green {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.agent-kpi-icon.is-amber {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.agent-kpi-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.agent-kpi-value {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+/* Panel Card & Empty Box */
+.agent-panel-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.agent-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.agent-panel-top h2,
+.agent-panel-top h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  color: var(--text-primary);
+}
+
+.agent-empty-box {
+  text-align: center;
+  padding: 3rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+}
+
+.agent-empty-box h3 {
+  margin: 0.25rem 0 0;
+  color: var(--text-primary);
+}
+
+.agent-empty-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Negotiations & Item Cards (Negotiations.jsx) */
+.agent-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.agent-item-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.agent-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.agent-item-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.agent-item-title {
+  margin: 0.1rem 0 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.agent-item-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.agent-item-meta strong {
+  color: var(--text-primary);
+}
+
+.agent-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+/* Status Pills */
+.agent-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+.agent-pill.is-blue {
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+.agent-pill.is-green {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.agent-pill.is-amber {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.agent-pill.is-red {
+  background-color: var(--badge-red-bg);
+  color: var(--badge-red-text);
+}
+
+/* Buttons */
+.agent-btn-primary,
+.agent-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.agent-btn-primary {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  border: none;
+}
+
+.agent-btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+}
+
+.agent-btn-outline {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.agent-btn-outline:hover {
+  border-color: var(--brand-primary);
+}
+
+/* Lead Actions & Dropdown (AssignedLeads.jsx) */
+.agent-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.agent-select-input {
+  padding: 0.48rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.16s ease;
+}
+
+.agent-select-input:focus {
+  border-color: var(--brand-primary);
+}
+/* Profile Grid & Fields (AgentProfile.jsx) */
+.agent-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.agent-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.95rem;
+}
+
+.agent-profile-field span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.agent-profile-field strong {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+/* Deals Table (AgentDeals.jsx) */
+.agent-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.agent-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.agent-data-table th {
+  padding: 0.78rem 1rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.agent-data-table td {
+  padding: 0.9rem 1rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.agent-data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.agent-data-table tbody tr:hover {
+  background-color: var(--bg-subtle);
+}
+.agent-panel-top h2,
+.agent-panel-top h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1.06rem;
+  color: var(--text-primary);
+}

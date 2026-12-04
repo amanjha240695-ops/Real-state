@@ -1,0 +1,143 @@
+.public-info-page {
+  min-height: calc(100vh - 72px);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  padding: 6rem 1.5rem 3.5rem;
+}
+
+.public-info-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.public-info-hero {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.public-info-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.public-info-title {
+  margin: 0 0 0.65rem;
+  font-size: 2rem;
+  color: var(--text-primary);
+}
+
+.public-info-lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.public-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.15rem;
+}
+
+.public-pillar-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.public-pillar-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: var(--badge-blue-bg);
+  color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.public-pillar-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.public-pillar-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.public-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.public-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.public-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.public-form-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.public-form-group input,
+.public-form-group textarea {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.public-submit-btn {
+  align-self: flex-start;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.public-alert-ok {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+  font-weight: 600;
+  font-size: 0.88rem;
+}

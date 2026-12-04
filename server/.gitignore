@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Environment Variables & Secrets (NEVER push to GitHub)
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# Temporary Upload Folders (Multer / Cloudinary temp files)
+temp/
+uploads/
+public/temp/
+!temp/.gitkeep
+
+# Logs & Debug Files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build & Coverage
+dist/
+build/
+coverage/

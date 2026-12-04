@@ -1,0 +1,499 @@
+.host-module-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.host-module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.host-module-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.host-module-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Alerts & Banners */
+.host-banner {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.host-banner span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.host-banner.is-success {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.host-banner.is-danger {
+  background-color: var(--badge-red-bg);
+  color: var(--badge-red-text);
+}
+
+.host-banner.is-warning {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+/* KPI Cards & Panels (For HostDashboard / HostEarnings) */
+.host-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.host-kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.host-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.host-kpi-icon.is-blue {
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+.host-kpi-icon.is-green {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.host-kpi-icon.is-amber {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.host-kpi-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.host-kpi-value {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.host-panel-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.host-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.host-panel-top h2,
+.host-panel-top h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Property Cards Grid (MyProperties.jsx) */
+.host-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.host-listing-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.host-listing-media {
+  position: relative;
+  height: 195px;
+  background-color: var(--bg-subtle);
+}
+
+.host-listing-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.host-status-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.host-status-pill.is-active {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.host-status-pill.is-delisted,
+.host-status-pill.is-rejected {
+  background-color: var(--badge-red-bg);
+  color: var(--badge-red-text);
+}
+
+.host-status-pill.is-pending,
+.host-status-pill.is-deal_locked,
+.host-status-pill.is-sold {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.host-listing-body {
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.host-listing-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--brand-primary);
+}
+
+.host-listing-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.host-listing-loc {
+  margin: 0 0 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.host-listing-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-light);
+  margin-top: auto;
+}
+
+.host-listing-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 1.12rem;
+  color: var(--text-primary);
+}
+
+.host-inline-editor {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-light);
+  margin-top: auto;
+}
+
+.host-inline-editor input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.46rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.host-action-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-top: 0.65rem;
+}
+
+/* Shared Buttons & Form Fields */
+.host-btn-primary,
+.host-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.host-btn-primary {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  border: none;
+}
+
+.host-btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+}
+
+.host-btn-primary:disabled,
+.host-btn-outline:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.host-btn-outline {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.host-btn-outline:hover {
+  border-color: var(--brand-primary);
+}
+
+.host-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.host-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.95rem;
+}
+
+.host-profile-field span,
+.host-profile-field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.host-profile-field strong {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.host-profile-field input,
+.host-profile-field select,
+.host-profile-field textarea {
+  padding: 0.58rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.host-empty-state {
+  text-align: center;
+  padding: 2.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text-muted);
+}
+
+.host-empty-state h3 {
+  margin: 0.25rem 0;
+  color: var(--text-primary);
+}
+
+/* Data Tables (HostLeads, HostEarnings, HostDashboard) */
+.host-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.host-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.host-data-table thead th {
+  padding: 0.8rem 0.95rem;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-light);
+  white-space: nowrap;
+}
+
+.host-data-table tbody td {
+  padding: 0.85rem 0.95rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.host-data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.host-data-table tbody tr:hover {
+  background-color: var(--bg-subtle);
+}
+
+/* Property Scope Selector (HostDashboard.jsx) */
+.host-scope-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.host-scope-selector label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.host-scope-selector select {
+  padding: 0.38rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Buyer Conversion Funnel (HostDashboard.jsx) */
+.host-funnel-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.host-funnel-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  margin-bottom: 0.4rem;
+  color: var(--text-secondary);
+}
+
+.host-funnel-meta strong {
+  color: var(--text-primary);
+}
+
+.host-funnel-track {
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.host-funnel-bar {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.host-funnel-bar.is-blue {
+  background-color: var(--brand-primary);
+}
+
+.host-funnel-bar.is-amber {
+  background-color: var(--brand-amber);
+}
+
+.host-funnel-bar.is-green {
+  background-color: var(--brand-emerald);
+}

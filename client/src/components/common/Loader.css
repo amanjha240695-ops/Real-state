@@ -1,0 +1,136 @@
+.re-loader-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 280px;
+  padding: 2rem 1rem;
+  background: transparent;
+}
+
+.re-loader-wrapper.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  z-index: 9999;
+  background: rgba(248, 250, 252, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+[data-theme='dark'] .re-loader-wrapper.is-fullscreen,
+.dark .re-loader-wrapper.is-fullscreen {
+  background: rgba(15, 23, 42, 0.92);
+}
+
+.re-loader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+}
+
+.re-logo-orbit {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.2rem;
+}
+
+.re-orbit-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 2.5px solid rgba(23, 78, 166, 0.16);
+  border-top-color: #174ea6;
+  border-right-color: #d97706;
+  animation: reOrbitSpin 1.15s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+[data-theme='dark'] .re-orbit-ring,
+.dark .re-orbit-ring {
+  border-color: rgba(96, 165, 250, 0.18);
+  border-top-color: #60a5fa;
+  border-right-color: #fbbf24;
+}
+
+.re-logo-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #174ea6 0%, #1e3a8a 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(23, 78, 166, 0.25);
+  animation: reLogoPulse 1.5s ease-in-out infinite alternate;
+}
+
+.re-brand-icon {
+  color: #ffffff;
+}
+
+.re-brand-wordmark {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+
+.re-brand-wordmark span {
+  color: #174ea6;
+}
+
+[data-theme='dark'] .re-brand-wordmark,
+.dark .re-brand-wordmark {
+  color: #f8fafc;
+}
+
+[data-theme='dark'] .re-brand-wordmark span,
+.dark .re-brand-wordmark span {
+  color: #60a5fa;
+}
+
+.re-loader-title {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+[data-theme='dark'] .re-loader-title,
+.dark .re-loader-title {
+  color: #cbd5e1;
+}
+
+.re-loader-subtext {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+[data-theme='dark'] .re-loader-subtext,
+.dark .re-loader-subtext {
+  color: #94a3b8;
+}
+
+@keyframes reOrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reLogoPulse {
+  0% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}

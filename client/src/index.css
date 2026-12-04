@@ -1,0 +1,128 @@
+:root,
+[data-theme='light'] {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --brand-primary: #174ea6;
+  --brand-primary-hover: #123c82;
+  --brand-emerald: #15966a;
+
+  --badge-blue-bg: #dbeafe;
+  --badge-blue-text: #1e40af;
+  --badge-green-bg: #dcfce7;
+  --badge-green-text: #166534;
+  --badge-amber-bg: #fef3c7;
+  --badge-amber-text: #92400e;
+  --badge-red-bg: #fee2e2;
+  --badge-red-text: #b91c1c;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme='dark'],
+html.dark,
+body.dark,
+body.dark-theme {
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-light: #1e293b;
+  --border-strong: #334155;
+
+  --brand-primary: #60a5fa;
+  --brand-primary-hover: #93c5fd;
+  --brand-emerald: #34d399;
+
+  --badge-blue-bg: rgba(59, 130, 246, 0.22);
+  --badge-blue-text: #93c5fd;
+  --badge-green-bg: rgba(16, 185, 129, 0.2);
+  --badge-green-text: #6ee7b7;
+  --badge-amber-bg: rgba(245, 158, 11, 0.2);
+  --badge-amber-text: #fcd34d;
+  --badge-red-bg: rgba(239, 68, 68, 0.22);
+  --badge-red-text: #fca5a5;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Guarantee Sidebar links never turn invisible on hover or active */
+.workspace-sidebar .sidebar-link:hover {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+.workspace-sidebar .sidebar-link.is-active {
+  background-color: var(--badge-blue-bg) !important;
+  color: var(--brand-primary) !important;
+  font-weight: 700 !important;
+}
+
+/* Fix half-white / half-dark cards in ManageDeals & Workspaces under Dark Mode */
+[data-theme='dark'] .manage-deals-page,
+[data-theme='dark'] .admin-module-page,
+[data-theme='dark'] .host-module-page,
+[data-theme='dark'] .agent-module-page,
+html.dark .manage-deals-page,
+body.dark .manage-deals-page {
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] .deal-stat-card,
+[data-theme='dark'] .deals-table-card,
+[data-theme='dark'] .deals-toolbar,
+[data-theme='dark'] .deal-modal-box,
+[data-theme='dark'] .admin-panel-card,
+[data-theme='dark'] .admin-item-card,
+[data-theme='dark'] .host-panel-card,
+[data-theme='dark'] .host-listing-card,
+[data-theme='dark'] .agent-panel-card,
+[data-theme='dark'] .agent-kpi-card,
+html.dark .deal-stat-card,
+html.dark .deals-table-card {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-light) !important;
+}
+
+[data-theme='dark'] .deals-vault-table th,
+[data-theme='dark'] .admin-ledger-table th,
+[data-theme='dark'] .deals-search-input,
+[data-theme='dark'] .admin-search-strip,
+[data-theme='dark'] .admin-secret-box {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+[data-theme='dark'] .deals-vault-table td,
+[data-theme='dark'] .admin-ledger-table td {
+  border-color: var(--border-light) !important;
+  color: var(--text-secondary) !important;
+}

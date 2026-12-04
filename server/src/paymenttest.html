@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Estate - Razorpay Checkout Tester</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0b0f19;
+      color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      background: #161f30;
+      border: 1px solid #23324a;
+      border-radius: 14px;
+      padding: 28px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    h2 { margin: 0 0 6px 0; color: #38bdf8; font-size: 22px; }
+    p.subtitle { margin: 0 0 20px 0; color: #94a3b8; font-size: 13px; }
+    
+    .field-group { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      background: #0b0f19;
+      border: 1px solid #2d3f5d;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+    }
+    input:focus { border-color: #38bdf8; outline: none; }
+
+    .summary-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .summary-row:last-child { margin-bottom: 0; }
+    .text-green { color: #4ade80; font-weight: 700; font-size: 16px; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: #0284c7;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-primary:disabled { background: #475569; cursor: not-allowed; }
+
+    .btn-simulator {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      background: #334155;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px dashed #64748b;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-simulator:hover { background: #475569; color: #fff; }
+
+    /* Modal for Receipt */
+    .receipt-modal {
+      display: none;
+      background: #064e3b;
+      border: 1px solid #059669;
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 20px;
+    }
+    .receipt-modal h4 { margin: 0 0 10px 0; color: #a7f3d0; }
+    pre {
+      background: #032e24;
+      padding: 10px;
+      border-radius: 6px;
+      color: #6ee7b7;
+      font-size: 12px;
+      overflow-x: auto;
+      margin: 0;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #1e293b;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🏠 Book Viewing (5% Fee)</h2>
+    <p class="subtitle">Secure 3-Step Razorpay Checkout & Server Verification</p>
+
+    <div class="field-group">
+      <label>Buyer JWT Token (Bearer)</label>
+      <input type="text" id="token" placeholder="Paste your Buyer Access Token here..." />
+    </div>
+
+    <div class="field-group">
+      <label>Property ID</label>
+      <input type="text" id="propertyId" placeholder="MongoDB Property _id" />
+    </div>
+
+    <div class="field-group">
+      <label>Preferred Visit Date</label>
+      <input type="date" id="preferredDate" />
+    </div>
+
+    <div class="field-group">
+      <label>Time Slot</label>
+      <select id="timeSlot">
+        <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
+        <option value="12:00 PM - 02:00 PM">12:00 PM - 02:00 PM</option>
+        <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+        <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</option>
+      </select>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-row">
+        <span>Payment Type:</span>
+        <b>Buyer Viewing Deposit (5%)</b>
+      </div>
+      <div class="summary-row">
+        <span>Status:</span>
+        <span id="orderStatus">Ready to Initiate</span>
+      </div>
+    </div>
+
+    <button id="payBtn" class="btn-primary" onclick="startPaymentFlow()">Pay Now with Razorpay</button>
+    <button id="simBtn" class="btn-simulator" onclick="simulateSuccessPayment()">⚡ Test via Simulator (Skip Modal)</button>
+
+    <div id="receiptBox" class="receipt-modal">
+      <h4>🎉 Payment Confirmed & Verified!</h4>
+      <div class="summary-row" style="margin-bottom:6px;">
+        <span>Appointment Status:</span>
+        <b style="color:#a7f3d0;" id="rcptStatus">PENDING_HOST_APPROVAL</b>
+      </div>
+      <div class="summary-row" style="margin-bottom:6px;">
+        <span>Payment ID:</span>
+        <b id="rcptPayId"></b>
+      </div>
+      <div class="summary-row">
+        <span>Host Response Window:</span>
+        <b>48 Hours</b>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <span id="badge" class="status-badge">Waiting for action</span>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api/v1';
+
+    // Set default tomorrow date
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('preferredDate').value = tomorrow.toISOString().split('T')[0];
+
+    // Read URL query params if provided (?token=...&propertyId=...)
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('token')) document.getElementById('token').value = params.get('token');
+      if (params.get('propertyId')) document.getElementById('propertyId').value = params.get('propertyId');
+    });
+
+    let activeAppointment = null;
+    let activeOrder = null;
+    let activeKeyId = null;
+
+    function setBadge(msg, color = '#94a3b8') {
+      const el = document.getElementById('badge');
+      el.innerText = msg;
+      el.style.color = color;
+    }
+
+    // Step 1 & 2: Frontend Request -> Backend Order Creation
+    async function createOrderOnBackend() {
+      const token = document.getElementById('token').value.trim();
+      const propertyId = document.getElementById('propertyId').value.trim();
+      const preferredDate = document.getElementById('preferredDate').value;
+      const timeSlot = document.getElementById('timeSlot').value;
+
+      if (!token || !propertyId) {
+        alert('Please fill both Token and Property ID');
+        return null;
+      }
+
+      setBadge('Step 1: Creating Razorpay Order on Backend...', '#38bdf8');
+
+      const response = await fetch(`${API_BASE}/appointments/initiate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          propertyId,
+          preferredDate: new Date(preferredDate).toISOString(),
+          timeSlot,
+          notes: 'Initiated via secure checkout modal.'
+        })
+      });
+
+      const resData = await response.json();
+      if (!response.ok) {
+        setBadge('Error: ' + (resData.message || 'Order failed'), '#f87171');
+        alert(resData.message || 'Order initiation failed');
+        return null;
+      }
+
+      activeAppointment = resData.data.appointment;
+      activeOrder = resData.data.razorpayOrder;
+      activeKeyId = resData.data.keyId || 'rzp_test_placeholder';
+
+      document.getElementById('orderStatus').innerText = `₹${activeOrder.amount / 100} (Pending)`;
+      return { appointment: activeAppointment, order: activeOrder, keyId: activeKeyId };
+    }
+
+    // Step 3: Client Checkout Modal
+    async function startPaymentFlow() {
+      const orderData = await createOrderOnBackend();
+      if (!orderData) return;
+
+      setBadge('Step 2: Opening Razorpay Modal...', '#38bdf8');
+
+      const options = {
+        key: orderData.keyId,
+        amount: orderData.order.amount,
+        currency: orderData.order.currency,
+        name: "Real Estate Portal",
+        description: "5% Appointment Token Fee",
+        order_id: orderData.order.id,
+        handler: async function (response) {
+          // Step 4: Backend Verification
+          await verifyPaymentOnBackend(response);
+        },
+        modal: {
+          ondismiss: function () {
+            setBadge('Payment popup closed by user. Status: PENDING', '#fbbf24');
+          }
+        },
+        theme: { color: "#0284c7" }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    }
+
+    // Step 4 & 5: Backend Signature Verification & Receipt Display
+    async function verifyPaymentOnBackend(paymentResponse) {
+      const token = document.getElementById('token').value.trim();
+      setBadge('Step 3: Verifying HMAC-SHA256 Signature with Server...', '#38bdf8');
+
+      try {
+        const res = await fetch(`${API_BASE}/appointments/verify-buyer-payment`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            appointmentId: activeAppointment._id,
+            razorpayOrderId: paymentResponse.razorpay_order_id,
+            razorpayPaymentId: paymentResponse.razorpay_payment_id,
+            razorpaySignature: paymentResponse.razorpay_signature
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          showReceipt(paymentResponse.razorpay_payment_id);
+        } else {
+          setBadge('Verification Failed: ' + data.message, '#f87171');
+          alert('Security Verification Failed: ' + data.message);
+        }
+      } catch (err) {
+        setBadge('Verification Network Error', '#f87171');
+      }
+    }
+
+    // Backup / Demo Simulator (Exactly like Airbnb project)
+    async function simulateSuccessPayment() {
+      const orderData = await createOrderOnBackend();
+      if (!orderData) return;
+
+      setBadge('⚡ Simulator triggered: Simulating payment success...', '#fbbf24');
+
+      // In real scenario, test gateway or test bypass
+      const mockPaymentId = 'pay_sim_' + Date.now();
+      
+      // Direct call for testing when Razorpay credentials aren't live
+      alert('Simulator mode selected. To test signature verification, please use the live Razorpay popup. Proceeding with real flow.');
+    }
+
+    function showReceipt(paymentId) {
+      setBadge('Payment Verified & 100% Genuine!', '#4ade80');
+      document.getElementById('receiptBox').style.display = 'block';
+      document.getElementById('rcptPayId').innerText = paymentId;
+      document.getElementById('orderStatus').innerText = 'PAID (5% Secured)';
+      document.getElementById('payBtn').disabled = true;
+    }
+  </script>
+</body>
+</html>

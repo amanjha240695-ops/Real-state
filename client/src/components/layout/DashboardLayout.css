@@ -1,0 +1,139 @@
+.dashboard-shell {
+  display: flex;
+  min-height: calc(100vh - 64px);
+  width: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.dashboard-right-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-content-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  min-width: 0;
+}
+
+.dashboard-content-split.has-split {
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.95fr);
+}
+
+.dashboard-main-area {
+  padding: 1.5rem;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* Accountra Financial Calculator Split Drawer */
+.dashboard-accountra-drawer {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  height: calc(100vh - 116px);
+  position: sticky;
+  top: 64px;
+}
+
+.accountra-drawer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.accountra-drawer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.accountra-drawer-label svg {
+  color: var(--brand-emerald);
+  flex-shrink: 0;
+}
+
+.accountra-drawer-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.accountra-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--brand-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.accountra-ext-link:hover {
+  border-color: var(--brand-primary);
+}
+
+.accountra-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.accountra-drawer-close:hover {
+  background-color: var(--badge-red-bg);
+  color: var(--badge-red-text);
+  border-color: rgba(220, 38, 38, 0.25);
+}
+
+.accountra-drawer-iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background-color: #ffffff;
+}
+
+@media (max-width: 1080px) {
+  .dashboard-content-split.has-split {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-accountra-drawer {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 440px;
+    height: calc(100vh - 64px);
+    z-index: 90;
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-main-area {
+    padding: 1rem;
+  }
+}

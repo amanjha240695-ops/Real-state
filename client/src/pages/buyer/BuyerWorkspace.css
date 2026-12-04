@@ -1,0 +1,528 @@
+.buyer-module-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.buyer-module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.buyer-module-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.55rem;
+  color: var(--text-primary);
+}
+
+.buyer-module-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.buyer-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.buyer-kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.buyer-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.buyer-kpi-icon.is-blue {
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+.buyer-kpi-icon.is-green {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.buyer-kpi-icon.is-amber {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.buyer-kpi-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.buyer-kpi-value {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.buyer-panel-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.buyer-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.buyer-panel-top h2,
+.buyer-panel-top h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.buyer-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.buyer-item-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.buyer-item-main {
+  flex: 1;
+  min-width: 240px;
+}
+
+.buyer-pill {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.buyer-pill.is-green {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.buyer-pill.is-amber {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.buyer-item-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.02rem;
+  color: var(--text-primary);
+}
+
+.buyer-item-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.buyer-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.buyer-btn-primary,
+.buyer-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.88rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.buyer-btn-primary {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  border: none;
+}
+
+.buyer-btn-outline {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.buyer-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.buyer-profile-field {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.buyer-profile-field span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.buyer-profile-field strong {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.buyer-empty-box {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-muted);
+}
+
+.buyer-empty-box h3 {
+  margin: 0.65rem 0 0.3rem;
+  color: var(--text-primary);
+}
+
+.buyer-module-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.buyer-module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.buyer-module-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.buyer-module-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Alerts & Banners (For BuyerDashboard / BuyerProfile) */
+.buyer-banner {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.buyer-banner span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.buyer-banner.is-success {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.buyer-banner.is-warning {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.buyer-banner.is-danger {
+  background-color: var(--badge-red-bg);
+  color: var(--badge-red-text);
+}
+
+/* KPI Grid & Cards (For BuyerDashboard) */
+.buyer-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.buyer-kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.buyer-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.buyer-kpi-icon.is-blue {
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+.buyer-kpi-icon.is-green {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.buyer-kpi-icon.is-amber {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.buyer-kpi-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.buyer-kpi-value {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+/* Panel Card & Empty State */
+.buyer-panel-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.buyer-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.buyer-panel-top h2,
+.buyer-panel-top h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  color: var(--text-primary);
+}
+
+.buyer-empty-box {
+  text-align: center;
+  padding: 3rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+}
+
+.buyer-empty-box h3 {
+  margin: 0.25rem 0 0;
+  color: var(--text-primary);
+}
+
+.buyer-empty-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+}
+
+/* Profile Grid & Fields (BuyerProfile) */
+.buyer-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.buyer-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.95rem;
+}
+
+.buyer-profile-field span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.buyer-profile-field strong {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+/* Buttons */
+.buyer-btn-primary,
+.buyer-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.buyer-btn-primary {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  border: none;
+}
+
+.buyer-btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+}
+
+.buyer-btn-outline {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.buyer-btn-outline:hover {
+  border-color: var(--brand-primary);
+}
+
+/* Locked Deals & Item Cards (MyDeals.jsx, BuyerDashboard.jsx) */
+.buyer-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.buyer-item-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.buyer-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.buyer-item-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.buyer-item-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.buyer-item-meta strong {
+  color: var(--text-primary);
+}
+
+.buyer-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.buyer-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+.buyer-pill.is-green {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.buyer-pill.is-amber {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}

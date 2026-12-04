@@ -1,0 +1,431 @@
+.host-appointments-page {
+  width: 100%;
+  color: var(--text-primary);
+}
+
+.host-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+/* Header */
+.host-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.host-portal-tag {
+  display: inline-block;
+  padding: 0.25rem 0.72rem;
+  border-radius: 999px;
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.45rem;
+}
+
+.host-title {
+  margin: 0 0 0.28rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.host-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 760px;
+}
+
+/* Filter Tabs Bar */
+.host-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  padding: 0.45rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.host-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.92rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.host-tab-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.host-tab-btn.active {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.tab-counter {
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background-color: rgba(148, 163, 184, 0.22);
+  color: inherit;
+}
+
+.host-tab-btn.active .tab-counter {
+  background-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+/* Appointment Cards List */
+.host-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.host-apt-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 245px 1fr;
+}
+
+.host-card-property {
+  position: relative;
+  min-height: 220px;
+  background-color: var(--bg-subtle);
+}
+
+.host-card-property img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.host-prop-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.75rem 0.9rem;
+  background: linear-gradient(to top, rgba(9, 24, 48, 0.92), rgba(9, 24, 48, 0.15));
+  color: #ffffff;
+}
+
+.prop-val-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.host-prop-overlay strong {
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.host-card-center {
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.host-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.host-prop-title {
+  margin: 0 0 0.2rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.host-prop-loc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.status-pill-confirmed {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.status-pill-locked {
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+/* Meta Grid */
+.host-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.75rem;
+}
+
+.meta-box {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 0.88rem;
+}
+
+.meta-lbl {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.buyer-kyc-flex,
+.slot-flex,
+.escrow-confirmed-val {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.kyc-mini-badge {
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* Unlocked Contact Bar */
+.unlocked-buyer-contact-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+  font-size: 0.84rem;
+}
+
+.ubc-label {
+  font-weight: 800;
+}
+
+.ubc-link,
+.ubc-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+/* Status Banners inside Card */
+.action-required-banner,
+.confirmed-banner,
+.locked-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.action-required-banner {
+  background-color: var(--badge-amber-bg);
+  color: var(--badge-amber-text);
+}
+
+.confirmed-banner {
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+}
+
+.locked-banner {
+  background-color: var(--badge-blue-bg);
+  color: var(--badge-blue-text);
+}
+
+.action-required-banner strong,
+.confirmed-banner strong,
+.locked-banner strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.action-required-banner p,
+.confirmed-banner p,
+.locked-banner p {
+  margin: 0;
+}
+
+/* Footer Actions */
+.host-actions-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.btn-reject {
+  border-color: var(--brand-danger);
+  color: var(--brand-danger);
+}
+
+.btn-accept {
+  background-color: var(--brand-emerald);
+}
+
+.btn-accept:hover {
+  opacity: 0.92;
+}
+
+.btn-lock-deal {
+  background-color: var(--brand-primary);
+}
+
+/* Approval Confirmation Modal */
+.host-confirm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1500;
+}
+
+.host-confirm-modal-card {
+  width: 100%;
+  max-width: 500px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem 1.4rem;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.host-confirm-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  margin: 0 auto 0.9rem;
+  background-color: var(--badge-green-bg);
+  color: var(--badge-green-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.host-confirm-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.host-confirm-desc {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.host-confirm-info-box {
+  text-align: left;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.05rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.host-confirm-info-box ul {
+  margin: 0.45rem 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.host-confirm-actions {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 820px) {
+  .host-apt-card {
+    grid-template-columns: 1fr;
+  }
+
+  .host-card-property {
+    height: 190px;
+  }
+}
